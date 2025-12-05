@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic Layout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Container for centering content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+
+        header h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: -1px;
+        }
+
+        header .subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Navigation Styles */
+        nav {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after {
+            width: 80%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* Main Content Styles */
+        main {
+            padding: 3rem 0;
+            flex: 1;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        /* Article Styles */
+        article {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        article:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        article h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        article p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .article-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            border-radius: var(--border-radius);
+        }
+
+        /* Aside Styles */
+        aside {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        aside h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .widget {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+            transition: var(--transition);
+        }
+
+        .widget:hover {
+            transform: translateX(5px);
+            border-color: var(--secondary);
+        }
+
+        .widget h4 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .widget ul {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            list-style: none;
+        }
+
+        .widget li::before {
+            content: "✓ ";
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* RESPONSIVE DESIGN BREAKPOINTS */
+
+        /* Large Desktop (≥1200px) - Default styles apply */
+
+        /* TABLET (768px - 1023px) */
+        @media (max-width: 1023px) {
+            .container {
+                max-width: 720px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
+
+            article, aside {
+                padding: 1.5rem;
+            }
+
+            article h2 {
+                font-size: 1.5rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* MOBILE (≤767px) */
+        @media (max-width: 767px) {
+            .container {
+                max-width: 100%;
+                padding: 0 15px;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            header .subtitle {
+                font-size: 1rem;
+            }
+
+            /* Mobile Navigation */
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+                background: white;
+                padding: 1rem;
+                box-shadow: var(--shadow);
+                border-radius: 0 0 var(--border-radius) var(--border-radius);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            nav a {
+                padding: 1rem;
+                border-bottom: 1px solid #eee;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            /* Main Content */
+            main {
+                padding: 1rem 0;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+                gap: 1.5rem;
+            }
+
+            article {
+                padding: 1.5rem;
+            }
+
+            article h2 {
+                font-size: 1.3rem;
+            }
+
+            article p {
+                font-size: 1rem;
+            }
+
+            .article-image {
+                height: 180px;
+            }
+
+            aside {
+                padding: 1.5rem;
+            }
+
+            aside h3 {
+                font-size: 1.1rem;
+            }
+
+            header h1 {
+                font-size: 1.6rem;
+            }
+
+            header .subtitle {
+                font-size: 1rem;
+            }
+
+            /* Mobile Navigation */
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+                padding: 1rem;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            nav a:hover {
+                background: var(--light);
+                transform: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            /* Main Content */
+            main {
+                padding: 2rem 0;
+            }
+
+            article, aside {
+                padding: 1.5rem;
+            }
+
+            article h2 {
+                font-size: 1.3rem;
+            }
+
+            article p {
+                font-size: 1.1rem;
+            }
+
+            .widget {
+                padding: 1.5rem;
+            }
+
+            footer .footer-content {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+        }
+
+        /* SMALL MOBILE ENHANCEMENTS (≤479px) - Optional */
+        @media (max-width: 479px) {
+            header h1 {
+                font-size: 1.6rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            article, aside {
+                padding: 1.2rem;
+            }
+
+            .article-image {
+                height: 150px;
+            }
+
+            .widget {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            header, nav, aside, footer {
+                display: none;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            article {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            article h2 {
+                text-shadow: none;
+            }
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --light: #2c3e50;
+                --bg: #2c3e50;
+                --text: #ecf0f1;
+                --text-secondary: #bdc3c7;
+            }
+
+            body {
+                background: linear-gradient(135deg, #2c3e50 0%, #1a1a2e 100%);
+                color: var(--text);
+            }
+
+            .logo, article h2, aside h3 {
+                color: var(--secondary);
+            }
+
+            nav, article, .widget {
+                background: var(--light);
+                color: var(--text);
+            }
+
+            article p, .widget {
+                color: var(--text-secondary);
+            }
+
+            nav a {
+                color: var(--text);
+            }
+
+            nav a:hover {
+                background: rgba(52, 152, 219, 0.2);
+            }
+
+            article, .widget {
+                background-color: black;
+            }
+
+            footer {
+                background-color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>My Responsive Website</h1>
+            <p class="subtitle">A fully responsive semantic HTML5 layout</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>DevSite</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobilMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="#"><i class="fas fa-home"></i> Home</a>
+                <a href="#"><i class="fas fa-info-circle"></i> About</a>
+                <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="#"><i class="fas fa-blog"></i> Blog</a>
+                <a href="#"><i class="fas fa-images"></i> Gallery</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <div class="content-grid">
+                <article>
+                    <h2><i class="fas fa-newspaper"></i> Article Title</h2>
+                    <p>This is a sample article section. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+                    
+                    <div class="article-image">
+                        <span>Responsive Design Illustration</span>
+                    </div>
+
+                    <p>Nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+
+                    <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+                </article>
+
+                <aside>
+                    <h3><i class="fas fa-star"></i> Sidebar Information</h3>
+                    <div class="sidebar-content">
+                        <div class="widget">
+                            <h4><i class="fas fa-history"></i> Recent Posts</h4>
+                            <ul>
+                                <li>Welcome to our new website</li>
+                                <li>Understanding Semantic HTML</li>
+                                <li>Responsive Design Principles</li>
+                                <li>CSS Grid vs Flexbox</li>
+                            </ul>
+                        </div>
+
+                        <div class="widget">
+                            <h4><i class="fas fa-envelope-open-text"></i> Newsletter</h4>
+                            <p>Subscribe for updates on web development trends and tutorials!</p>
+                        </div>
+
+                        <div class="widget">
+                            <h4><i class="fas fa-calendar-alt"></i> Upcoming Events</h4>
+                            <ul>
+                                <li>Web Development Workshop - June 15</li>
+                                <li>Responsive Design Webinar - June 22</li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <p>&copy; 2025 My Responsive Website. All rights reserved.</p>
+                </div>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            
+            <footer::before></footer::before>
+
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                    <a href="#">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobilMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
